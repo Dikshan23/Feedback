@@ -1,0 +1,33 @@
+﻿@model FeedbackApp.Models.FeedbackModel
+
+<h2>Feedback Form</h2>
+
+<!-- Theme Switch Form -->
+<form asp-action="SetTheme" method="post">
+    <input type="hidden" name="userId" value="@Model.UserId" />
+    <label>Choose Theme:</label>
+    <select name="theme">
+        <option value="light" selected="@("light" == Model.Theme)">Light</option>
+        <option value="dark" selected="@("dark" == Model.Theme)">Dark</option>
+    </select>
+    <button type="submit">Save Theme</button>
+</form>
+
+<hr />
+
+<!-- Feedback Form -->
+<form asp-action="Submit" method="post">
+    <label>User ID:</label>
+    <input type="text" value="@Model.UserId" readonly /><br />
+
+    <!-- Hidden UserId for model binding -->
+    <input type="hidden" name="UserId" value="@Model.UserId" />
+
+    <label>Feedback:</label>
+    <textarea name="Message"></textarea><br />
+
+    <!-- Hidden Feedback ID -->
+    <input type="hidden" name="FeedbackId" value="@Model.FeedbackId" />
+
+    <button type="submit">Submit Feedback</button>
+</form>
